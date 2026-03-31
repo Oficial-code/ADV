@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Escola Sabatina Mais</title>
+  <style>
+    :root {
+      --verde-1: #0f3d2e;
+      --verde-2: #166534;
+      --verde-3: #1f7a63;
+      --amarelo-1: #d4a017;
+      --amarelo-2: #facc15;
+      --fundo: #f6faf7;
+      --card: #ffffff;
+      --texto: #1f2937;
+      --muted: #64748b;
+      --borda: #d9e7df;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --shadow: 0 18px 40px rgba(15, 61, 46, 0.12);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #f8fcf9 0%, #eef7f0 100%);
+      color: var(--texto);
+    }
+    .app {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--verde-1) 0%, var(--verde-3) 58%, var(--amarelo-1) 100%);
+      border-radius: 28px;
+      padding: 28px 24px;
+      color: white;
+      box-shadow: 0 22px 50px rgba(15, 61, 46, 0.25);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .hero img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      background: white;
+      padding: 10px;
+      border-radius: 50%;
+      box-shadow: 0 12px 24px rgba(0,0,0,.18);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      letter-spacing: .2px;
+    }
+    .hero p {
+      margin: 0;
+      opacity: .95;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .box {
+      background: linear-gradient(180deg, #ffffff 0%, #fbfefb 100%);
+      border: 1px solid #dbeadf;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 18px rgba(15, 61, 46, .04);
+    }
+    .clickable {
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .clickable:hover {
+      transform: translateY(-3px);
+      border-color: var(--verde-3);
+      box-shadow: 0 14px 26px rgba(31, 122, 99, .12);
+    }
+    .hidden { display: none !important; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h2, h3, h4 { color: var(--verde-1); }
+    .muted { color: var(--muted); font-size: 14px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fef9c3, #fde68a);
+      color: #5b4b00;
+      border: 1px solid #fcd34d;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 14px;
+      border: 1px solid #cfe1d4;
+      margin: 7px 0 10px;
+      font-size: 14px;
+      background: white;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--verde-3);
+      box-shadow: 0 0 0 4px rgba(31, 122, 99, .12);
+    }
+    button {
+      border: none;
+      cursor: pointer;
+      color: white;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--verde-3), var(--verde-2));
+      box-shadow: 0 10px 20px rgba(31, 122, 99, .16);
+      transition: .18s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    .secondary {
+      background: linear-gradient(135deg, var(--amarelo-2), var(--amarelo-1));
+      color: #2b2b2b;
+    }
+    .danger { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .green { background: linear-gradient(135deg, #16a34a, #0f7a35); }
+    .orange { background: linear-gradient(135deg, #facc15, #ca8a04); color: #302500; }
+    .red { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: linear-gradient(180deg, #f4fbf6 0%, #fffbe9 100%);
+      border-left: 5px solid var(--verde-3);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 8px 18px rgba(15, 61, 46, .06);
+    }
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      color: var(--verde-1);
+      margin-bottom: 4px;
+    }
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+    .item {
+      border-radius: 18px;
+      border: 1px solid #e4eee7;
+      background: #fff;
+      padding: 15px;
+      box-shadow: 0 6px 14px rgba(15, 61, 46, .04);
+    }
+    .item h4 { margin-bottom: 8px; }
+    .item p { margin-bottom: 6px; color: #475569; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .actions button {
+      width: auto;
+      margin: 0;
+      padding: 9px 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    th, td {
+      border: 1px solid #e8efe9;
+      padding: 11px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th {
+      background: linear-gradient(135deg, var(--verde-3), var(--amarelo-1));
+      color: white;
+    }
+    tr:nth-child(even) td { background: #fbfefb; }
+    .notice {
+      background: linear-gradient(135deg, #ecfdf5, #fefce8);
+      color: #385040;
+      border: 1px solid #d9f99d;
+      padding: 12px 14px;
+      border-radius: 16px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    .footer {
+      text-align: center;
+      color: #667085;
+      padding: 10px 0 20px;
+      font-size: 14px;
+    }
+    #printArea {
+      display: none;
+      background: white;
+      color: black;
+      padding: 24px;
+    }
+    @media print {
+      .app { display: none; }
+      #printArea { display: block; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hero">
+      <img src="/logo.jpg" alt="Logo Adventista" />
+      <h1>Portal Escola Sabatina Mais</h1>
+      <p>Pontuação individual por aluno com painel profissional, ranking automático por classe e relatórios.</p>
+    </div>
+
+    <div class="card" style="padding:16px 18px; background:linear-gradient(135deg,#ffffff 0%,#f7fbf8 100%);">
+      <div class="topbar">
+        <div>
+          <h3 style="margin-bottom:6px;">Sistema profissional da Escola Sabatina Mais</h3>
+          <p class="muted" style="margin:0;">Acesso por classe, cadastro de alunos, presença, pontuação, oferta, impressos e relatórios em um único painel.</p>
+        </div>
+        <div class="pill">Ambiente organizado</div>
+      </div>
+    </div>
+
+    <section id="screen-home" class="card">
+      <div class="grid">
+        <div class="box clickable" onclick="openScreen('screen-login')">
+          <h2>Área do Professor</h2>
+          <p>Entre com o login da sua classe e gerencie somente os alunos, presenças e pontuações da sua turma.</p>
+        </div>
+        <div class="box clickable" onclick="openScreen('screen-ranking')">
+          <h2>Ranking por Classe</h2>
+          <p>Veja o total automático de pontos de Juvenil, Criança e Adolescente em uma visualização clara e profissional.</p>
+        </div>
+        <div class="box">
+          <h2>Recursos do sistema</h2>
+          <p style="margin-bottom:8px;">• presença diária</p>
+          <p style="margin-bottom:8px;">• pontuação individual</p>
+          <p style="margin-bottom:8px;">• ofertas e impressos</p>
+          <p style="margin-bottom:0;">• relatórios</p>
+        </div>
+      </div>
+
+      </section>
+
+    <section id="screen-login" class="card hidden">
+      <h2>Login do Professor</h2>
+      <p class="muted">Cada professor entra apenas com o login da própria classe.</p>
+      <input id="login-user" placeholder="Usuário" />
+      <input id="login-pass" type="password" placeholder="Senha" />
+      <div id="login-error" class="muted"></div>
+      <button onclick="loginProfessor()">Entrar</button>
+      <button class="secondary" onclick="openScreen('screen-home')">Voltar</button>
+    </section>
+
+    <section id="screen-teacher" class="hidden">
+      <div class="card">
+        <div class="topbar">
+          <div>
+            <h2 id="teacher-title">Painel do Professor</h2>
+            <p class="muted">Cada professor vê apenas os alunos da sua própria classe.</p>
+          </div>
+          <div class="pill" id="badge-data"></div>
+        </div>
+
+        <div class="grid">
+          <div class="box">
+            <h3>Cadastrar aluno</h3>
+            <input id="student-name" placeholder="Nome do aluno" />
+            <input id="student-class" readonly />
+            <button onclick="addStudent()">Adicionar aluno</button>
+          </div>
+
+          <div class="box">
+            <h3>Atividade trimestral</h3>
+            <p class="muted">A oferta e os impressos.</p>
+            <input id="activity-name" placeholder="Nome da atividade" />
+            <input id="activity-points" type="number" min="1" placeholder="Pontos" />
+            <button onclick="addActivity()">Adicionar atividade</button>
+          </div>
+
+          <div class="box">
+            <h3>Pontuar aluno</h3>
+            <select id="score-student"></select>
+            <select id="score-activity"></select>
+            <button onclick="scoreStudentActivity()">Somar pontos da atividade</button>
+
+            <h3>Oferta separada (R$)</h3>
+            <select id="offer-student"></select>
+            <input id="offer-value" type="number" min="1" placeholder="Valor da oferta" />
+            <button onclick="addOfferToStudent()">Adicionar pontos da oferta</button>
+
+            <h3>Impressos distribuídos</h3>
+            <select id="print-student"></select>
+            <input id="print-qty" type="number" min="1" placeholder="Quantidade de impressos" />
+            <button onclick="addPrintPoints()">Adicionar pontos dos impressos</button>
+          </div>
+
+          <div class="box">
+            <h3>Relatórios</h3>
+            <button onclick="printDailyReport()">Gerar relatório do dia em PDF</button>
+            <button onclick="printQuarterlyReport()">Gerar relatório trimestral em PDF</button>
+            <button onclick="resetQuarter()">Encerrar trimestre e zerar pontos</button>
+            <button class="secondary" onclick="exportData()">Exportar backup dos dados</button>
+            <input id="import-file" type="file" accept="application/json" onchange="importData(event)">
+            <button class="danger" onclick="clearAllClassData()">Apagar dados da minha classe</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong id="stat-students">0</strong>Total de alunos</div>
+          <div class="stat"><strong id="stat-present">0</strong>Presentes</div>
+          <div class="stat"><strong id="stat-absent">0</strong>Faltas</div>
+          <div class="stat"><strong id="stat-late">0</strong>Atrasos</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Lista de alunos da classe</h3>
+        <div id="students-list" class="list"></div>
+      </div>
+
+      <div class="card">
+        <h3>Atividades trimestrais cadastradas</h3>
+        <div id="activities-list" class="list"></div>
+      </div>
+
+      <div class="card">
+        <h3>Até logo</h3>
+        
+        <button class="secondary" onclick="logout()">Sair</button>
+      </div>
+    </section>
+
+    <section id="screen-ranking" class="card hidden">
+      <div class="topbar">
+        <div>
+          <h2>Ranking por Classe</h2>
+          <p class="muted">Classificação do maior para o menor</p>
+        </div>
+        <div class="pill">Ranking geral</div>
+      </div>
+
+      <div class="grid" style="margin-top:20px;">
+        <div class="stat" style="text-align:center; padding:25px; font-size:18px;">
+          <strong id="rank-first" style="font-size:26px;">-</strong>
+          <div style="margin-top:10px; font-size:18px;">🥇 1º lugar</div>
+        </div>
+
+        <div class="stat" style="text-align:center; padding:25px; font-size:18px;">
+          <strong id="rank-second" style="font-size:26px;">-</strong>
+          <div style="margin-top:10px; font-size:18px;">🥈 2º lugar</div>
+        </div>
+
+        <div class="stat" style="text-align:center; padding:25px; font-size:18px;">
+          <strong id="rank-third" style="font-size:26px;">-</strong>
+          <div style="margin-top:10px; font-size:18px;">🥉 3º lugar</div>
+        </div>
+      </div>
+
+      <button class="secondary" onclick="openScreen('screen-home')">Voltar</button>
+    </section>
+
+    <div class="footer">Portal profissional da Escola Sabatina Mais • Manacapuru - Am • 2026</div>
+  </div>
+
+  <div id="printArea"></div>
+
+  <script>
+    var STORAGE_KEY = 'portal_escola_sabatina_dados_permanentes';
+    var OLD_STORAGE_KEYS = [
+      'igreja_chamada_dados_v5','igreja_chamada_dados_v6','igreja_chamada_dados_v7','igreja_chamada_dados_v8','igreja_chamada_dados_v9',
+      'igreja_chamada_limpo_v1','igreja_chamada_seguro_v1','igreja_chamada_final_v1','pontuacao_individual_alunos_v1',
+      'pontuacao_individual_alunos_login_classe_v1','pontuacao_individual_alunos_login_classe_v2','portal_escola_sabatina_funcional_v1'
+    ];
+    var currentUser = { className: '', login: '' };
+
+    function today(){ return new Date().toLocaleDateString('pt-BR'); }
+
+    function defaultData(){
+      // atividades padrão automáticas
+
+      return {
+        activities:[
+          {name:'PRESENÇA',points:50},
+          {name:'ESTUDOS DIÁRIOS',points:30},
+          {name:'ANO BÍBLICO',points:50},
+          {name:'ESPÍRITO DE PROFECIA',points:50},
+          {name:'CULTO NO LAR',points:60},
+          {name:'M.C.I Meta Crucialmente Importante',points:70},
+          {name:'PACTUANTES',points:100},
+          {name:'LIÇÃO',points:80},
+          {name:'VISITAS 1° VEZ',points:100},
+          {name:'PESSOAS AUXILIADAS',points:20},
+          {name:'PEQUENOS GRUPOS',points:40},
+          {name:'ALMOÇO JUNTOS',points:80},
+          {name:'REALIZAÇÃO DA E. SABATINA',points:100},
+          {name:'CLASSE DE EXTENSÃO',points:80},
+          {name:'PROGRAMA ALÍVIO',points:70},
+          {name:'DUPLAS MISSIONÁRIAS',points:70},
+          {name:'CONTATOS MISSIONÁRIOS',points:30},
+          {name:'VISITAS MISSIONÁRIAS',points:60},
+          {name:'INSCRIÇÃO-ESTUDO BÍBLICO',points:70},
+          {name:'ESTUDOS BÍBLICOS',points:100},
+          {name:'BATISMO',points:500}
+        ],
+        logins:[
+          {className:'Juvenil', login:'juvenil01', password:'1234'},
+          {className:'Criança', login:'crianca01', password:'1234'},
+          {className:'Adolescente', login:'adolescente01', password:'1234'}
+        ],
+        students:[]
+      };
+    }
+
+    function normalizeData(parsed){
+      if(!Array.isArray(parsed.activities)) parsed.activities = [];
+      if(!Array.isArray(parsed.logins)) parsed.logins = defaultData().logins;
+      if(!Array.isArray(parsed.students)) parsed.students = [];
+      for(var i=0;i<parsed.students.length;i++){
+        if(!Array.isArray(parsed.students[i].attendanceHistory)) parsed.students[i].attendanceHistory = [];
+        if(!Array.isArray(parsed.students[i].completed)) parsed.students[i].completed = [];
+        if(!Array.isArray(parsed.students[i].scoreHistory)) parsed.students[i].scoreHistory = [];
+        if(typeof parsed.students[i].points !== 'number') parsed.students[i].points = 0;
+        if(!parsed.students[i].status) parsed.students[i].status = 'Falta';
+        if(!parsed.students[i].lastAttendanceDate) parsed.students[i].lastAttendanceDate = '-';
+        if(!parsed.students[i].lastScoreDate) parsed.students[i].lastScoreDate = '-';
+      }
+      return parsed;
+    }
+
+    function loadData(){
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        try {
+          var data = normalizeData(JSON.parse(raw));
+          // garantir atividades automáticas se estiver vazio
+          if(!data.activities || data.activities.length === 0){
+            data.activities = defaultData().activities;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          }
+          return data;
+        } catch(e){}
+      }
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        try { return normalizeData(JSON.parse(raw)); } catch(e){}
+      }
+      for(var i=0;i<OLD_STORAGE_KEYS.length;i++){
+        var oldRaw = localStorage.getItem(OLD_STORAGE_KEYS[i]);
+        if(oldRaw){
+          try {
+            var migrated = normalizeData(JSON.parse(oldRaw));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+            return migrated;
+          } catch(err){}
+        }
+      }
+      return defaultData();
+    }
+
+    var db = loadData();
+
+    function saveData(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+
+    function openScreen(id){
+      var ids = ['screen-home','screen-login','screen-teacher','screen-ranking'];
+      for(var i=0;i<ids.length;i++) document.getElementById(ids[i]).classList.add('hidden');
+      document.getElementById(id).classList.remove('hidden');
+      if(id === 'screen-teacher') renderTeacher();
+      if(id === 'screen-ranking') renderRanking();
+    }
+
+    function loginProfessor(){
+      var user = document.getElementById('login-user').value.trim();
+      var pass = document.getElementById('login-pass').value.trim();
+      for(var i=0;i<db.logins.length;i++){
+        if(db.logins[i].login === user && db.logins[i].password === pass){
+          currentUser.className = db.logins[i].className;
+          currentUser.login = db.logins[i].login;
+          document.getElementById('login-error').innerHTML = '';
+          openScreen('screen-teacher');
+          return;
+        }
+      }
+      document.getElementById('login-error').innerHTML = 'Usuário ou senha incorretos.';
+    }
+
+    function logout(){
+      document.getElementById('login-user').value = '';
+      document.getElementById('login-pass').value = '';
+      currentUser = { className:'', login:'' };
+      openScreen('screen-home');
+    }
+
+    function visibleStudents(){
+      var arr = [];
+      for(var i=0;i<db.students.length;i++){
+        if(db.students[i].className === currentUser.className) arr.push({ index:i, data:db.students[i] });
+      }
+      return arr;
+    }
+
+    function addStudent(){
+      var inputName = document.getElementById('student-name');
+      var inputClass = document.getElementById('student-class');
+
+      if(!inputName) return;
+
+      var name = inputName.value.trim();
+      var className = currentUser.className || (inputClass ? inputClass.value.trim() : '');
+
+      if(!className){
+        alert('Faça o login da classe antes de cadastrar alunos.');
+        return;
+      }
+
+      if(!name){
+        alert('Digite o nome do aluno.');
+        inputName.focus();
+        return;
+      }
+
+      if(!Array.isArray(db.students)) db.students = [];
+
+      db.students.push({
+        name: name,
+        className: className,
+        status: 'Falta',
+        lastAttendanceDate: '-',
+        attendanceHistory: [],
+        points: 0,
+        lastScoreDate: '-',
+        completed: [],
+        scoreHistory: []
+      });
+
+      saveData();
+      inputName.value = '';
+      if(inputClass) inputClass.value = className;
+      renderTeacher();
+      renderRanking();
+    }
+
+    function addActivity(){
+      var name = document.getElementById('activity-name').value.trim();
+      var points = parseInt(document.getElementById('activity-points').value,10);
+      if(!name || isNaN(points) || points <= 0){ alert('Preencha atividade e pontos.'); return; }
+      db.activities.push({name:name,points:points});
+      document.getElementById('activity-name').value = '';
+      document.getElementById('activity-points').value = '';
+      saveData();
+      renderTeacher();
+    }
+
+    function updateStudentSelects(){
+      var visible = visibleStudents();
+      var scoreStudent = document.getElementById('score-student');
+      var offerStudent = document.getElementById('offer-student');
+      var printStudent = document.getElementById('print-student');
+      scoreStudent.innerHTML = '<option value="">Selecione o aluno</option>';
+      offerStudent.innerHTML = '<option value="">Selecione o aluno</option>';
+      printStudent.innerHTML = '<option value="">Selecione o aluno</option>';
+      for(var i=0;i<visible.length;i++){
+        var op1 = document.createElement('option');
+        op1.value = visible[i].index;
+        op1.textContent = visible[i].data.name;
+        scoreStudent.appendChild(op1);
+
+        var op2 = document.createElement('option');
+        op2.value = visible[i].index;
+        op2.textContent = visible[i].data.name;
+        offerStudent.appendChild(op2);
+
+        var op3 = document.createElement('option');
+        op3.value = visible[i].index;
+        op3.textContent = visible[i].data.name;
+        printStudent.appendChild(op3);
+      }
+    }
+
+    function registerScore(student,label,points){
+      student.points = (student.points || 0) + points;
+      student.lastScoreDate = today();
+      student.completed.push(label + ' - ' + today());
+      student.scoreHistory.push({date:today(), item:label, points:points});
+    }
+
+    function scoreStudentActivity(){
+      var studentIndex = document.getElementById('score-student').value;
+      var activityIndex = document.getElementById('score-activity').value;
+      if(studentIndex === '' || activityIndex === ''){ alert('Selecione o aluno e a atividade.'); return; }
+      var student = db.students[parseInt(studentIndex,10)];
+      var activity = db.activities[parseInt(activityIndex,10)];
+      registerScore(student, activity.name, activity.points);
+      saveData();
+      renderTeacher();
+      renderRanking();
+    }
+
+    function addOfferToStudent(){
+      var studentIndex = document.getElementById('offer-student').value;
+      var value = parseInt(document.getElementById('offer-value').value,10);
+      if(studentIndex === ''){ alert('Selecione o aluno.'); return; }
+      if(isNaN(value) || value <= 0){ alert('Digite um valor válido.'); return; }
+      var student = db.students[parseInt(studentIndex,10)];
+      registerScore(student, 'OFERTA R$ ' + value, value);
+      document.getElementById('offer-value').value = '';
+      saveData();
+      renderTeacher();
+      renderRanking();
+    }
+
+    function addPrintPoints(){
+      var studentIndex = document.getElementById('print-student').value;
+      var qty = parseInt(document.getElementById('print-qty').value,10);
+      if(studentIndex === ''){ alert('Selecione o aluno.'); return; }
+      if(isNaN(qty) || qty <= 0){ alert('Digite quantidade válida.'); return; }
+      var student = db.students[parseInt(studentIndex,10)];
+      registerScore(student, 'IMPRESSOS DISTRIBUÍDOS (' + qty + ')', qty);
+      document.getElementById('print-qty').value = '';
+      saveData();
+      renderTeacher();
+      renderRanking();
+    }
+
+    function setAttendance(index,status){
+      var student = db.students[index];
+      student.status = status;
+      student.lastAttendanceDate = today();
+      student.attendanceHistory.push({date:today(), status:status});
+      saveData();
+      renderTeacher();
+    }
+
+    function removeStudent(index){
+      if(!confirm('Deseja remover este aluno?')) return;
+      db.students.splice(index,1);
+      saveData();
+      renderTeacher();
+      renderRanking();
+    }
+
+    function renderTeacher(){
+      if(!currentUser.className) return;
+
+      var badge = document.getElementById('badge-data');
+      var title = document.getElementById('teacher-title');
+      var classInput = document.getElementById('student-class');
+      var scoreActivity = document.getElementById('score-activity');
+      var studentsList = document.getElementById('students-list');
+      var activitiesList = document.getElementById('activities-list');
+      var dailyTable = document.getElementById('daily-table');
+
+      if(badge) badge.textContent = today();
+      if(title) title.textContent = 'Painel da Classe ' + currentUser.className;
+      if(classInput) classInput.value = currentUser.className;
+      if(scoreActivity) scoreActivity.innerHTML = '<option value="">Selecione a atividade</option>';
+      if(studentsList) studentsList.innerHTML = '';
+      if(activitiesList) activitiesList.innerHTML = '';
+      if(dailyTable) dailyTable.innerHTML = '';
+
+      for(var i=0;i<db.activities.length;i++){
+        var a = db.activities[i];
+        if(scoreActivity){
+          var op = document.createElement('option');
+          op.value = i;
+          op.textContent = a.name + ' (+' + a.points + ' pts)';
+          scoreActivity.appendChild(op);
+        }
+        if(activitiesList){
+          var act = document.createElement('div');
+          act.className = 'item';
+          act.innerHTML = '<h4>' + a.name + '</h4><p>Vale ' + a.points + ' pontos no trimestre</p>';
+          activitiesList.appendChild(act);
+        }
+      }
+
+      var present = 0, absent = 0, late = 0;
+      var visible = visibleStudents();
+      for(var j=0;j<visible.length;j++){
+        var idx = visible[j].index;
+        var s = visible[j].data;
+        if(s.status === 'Presente') present++;
+        if(s.status === 'Falta') absent++;
+        if(s.status === 'Atraso') late++;
+
+        if(studentsList){
+          var item = document.createElement('div');
+          item.className = 'item';
+          item.innerHTML = '<h4>' + s.name + '</h4><p><strong>Classe:</strong> ' + s.className + '</p><p><strong>Status:</strong> ' + s.status + '</p><p><strong>Data da chamada:</strong> ' + s.lastAttendanceDate + '</p><p><strong>Pontos:</strong> ' + s.points + '</p><p><strong>Última pontuação:</strong> ' + s.lastScoreDate + '</p>';
+          var actions = document.createElement('div');
+          actions.className = 'actions';
+          actions.innerHTML = '<button class="green" onclick="setAttendance(' + idx + ', \'Presente\')">Presente</button><button class="red" onclick="setAttendance(' + idx + ', \'Falta\')">Falta</button><button class="orange" onclick="setAttendance(' + idx + ', \'Atraso\')">Atraso</button><button class="danger" onclick="removeStudent(' + idx + ')">Remover</button>';
+          item.appendChild(actions);
+          studentsList.appendChild(item);
+        }
+
+        if(dailyTable){
+          var row = document.createElement('tr');
+          row.innerHTML = '<td>' + s.name + '</td><td>' + s.className + '</td><td>' + s.status + '</td><td>' + s.points + '</td><td>' + s.lastAttendanceDate + '</td>';
+          dailyTable.appendChild(row);
+        }
+      }
+
+      var statStudents = document.getElementById('stat-students');
+      var statPresent = document.getElementById('stat-present');
+      var statAbsent = document.getElementById('stat-absent');
+      var statLate = document.getElementById('stat-late');
+      if(statStudents) statStudents.textContent = visible.length;
+      if(statPresent) statPresent.textContent = present;
+      if(statAbsent) statAbsent.textContent = absent;
+      if(statLate) statLate.textContent = late;
+
+      updateStudentSelects();
+    }
+
+    function renderRanking(){
+      var classOrder = ['Juvenil','Criança','Adolescente'];
+      var ranking = [];
+
+      for(var c=0;c<classOrder.length;c++){
+        var className = classOrder[c];
+        var totalPoints = 0;
+
+        for(var i=0;i<db.students.length;i++){
+          if(db.students[i].className === className){
+            totalPoints += (db.students[i].points || 0);
+          }
+        }
+
+        ranking.push({
+          className: className,
+          points: totalPoints
+        });
+      }
+
+      ranking.sort(function(a,b){ return b.points - a.points; });
+
+      var first = document.getElementById('rank-first');
+      var second = document.getElementById('rank-second');
+      var third = document.getElementById('rank-third');
+
+      if(first) first.textContent = ranking[0] ? ranking[0].className + ' - ' + ranking[0].points + ' pts' : '-';
+      if(second) second.textContent = ranking[1] ? ranking[1].className + ' - ' + ranking[1].points + ' pts' : '-';
+      if(third) third.textContent = ranking[2] ? ranking[2].className + ' - ' + ranking[2].points + ' pts' : '-';
+    }
+
+    function openPrint(content){
+      var area = document.getElementById('printArea');
+      area.innerHTML = content;
+      window.print();
+      setTimeout(function(){ area.innerHTML = ''; }, 300);
+    }
+
+    function printDailyReport(){
+      var rows = '';
+      var visible = visibleStudents();
+      for(var i=0;i<visible.length;i++){
+        var s = visible[i].data;
+        rows += '<tr><td>' + s.name + '</td><td>' + s.className + '</td><td>' + s.status + '</td><td>' + s.points + '</td><td>' + s.lastAttendanceDate + '</td></tr>';
+      }
+      openPrint('<h1>Relatório do Dia</h1><p>Classe: ' + currentUser.className + '</p><p>Data: ' + today() + '</p><table><thead><tr><th>Nome</th><th>Classe</th><th>Status</th><th>Pontos</th><th>Data da chamada</th></tr></thead><tbody>' + rows + '</tbody></table>');
+    }
+
+    function printQuarterlyReport(){
+      var rows = '';
+      var visible = visibleStudents();
+      for(var i=0;i<visible.length;i++){
+        var s = visible[i].data;
+        var history = 'Nenhum registro';
+        if(s.scoreHistory.length){
+          var parts = [];
+          for(var j=0;j<s.scoreHistory.length;j++){
+            parts.push(s.scoreHistory[j].date + ' - ' + s.scoreHistory[j].item + ' (+' + s.scoreHistory[j].points + ')');
+          }
+          history = parts.join('<br>');
+        }
+        rows += '<tr><td>' + s.className + '</td><td>' + s.name + '</td><td>' + s.points + '</td><td>' + s.lastScoreDate + '</td><td>' + history + '</td></tr>';
+      }
+      openPrint('<h1>Relatório Trimestral</h1><p>Classe: ' + currentUser.className + '</p><p>Gerado em: ' + today() + '</p><table><thead><tr><th>Classe</th><th>Aluno</th><th>Pontos</th><th>Última pontuação</th><th>Histórico trimestral</th></tr></thead><tbody>' + rows + '</tbody></table>');
+    }
+
+    function resetQuarter(){
+      if(!confirm('Deseja encerrar o trimestre e zerar a pontuação dos alunos da sua classe?')) return;
+      var visible = visibleStudents();
+      for(var i=0;i<visible.length;i++){
+        var s = visible[i].data;
+        s.points = 0;
+        s.lastScoreDate = '-';
+        s.completed = [];
+        s.scoreHistory = [];
+      }
+      saveData();
+      renderTeacher();
+      renderRanking();
+      alert('Trimestre encerrado. Pontuações zeradas.');
+    }
+
+    function exportData(){
+      var visible = visibleStudents();
+      var onlyClass = [];
+      for(var i=0;i<visible.length;i++) onlyClass.push(visible[i].data);
+      var blob = new Blob([JSON.stringify({ className: currentUser.className, activities: db.activities, students: onlyClass, logins: db.logins }, null, 2)], {type:'application/json'});
+      var link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'backup_' + currentUser.className.toLowerCase() + '.json';
+      link.click();
+    }
+
+    function importData(event){
+      var file = event.target.files && event.target.files[0];
+      if(!file) return;
+      var reader = new FileReader();
+      reader.onload = function(e){
+        try{
+          var imported = normalizeData(JSON.parse(e.target.result));
+          db = imported;
+          saveData();
+          renderTeacher();
+          renderRanking();
+          alert('Backup importado com sucesso.');
+        }catch(err){
+          alert('Arquivo inválido.');
+        }
+        document.getElementById('import-file').value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllClassData(){
+      if(!confirm('Tem certeza que deseja apagar todos os dados da sua classe?')) return;
+      var remaining = [];
+      for(var i=0;i<db.students.length;i++){
+        if(db.students[i].className !== currentUser.className) remaining.push(db.students[i]);
+      }
+      db.students = remaining;
+      saveData();
+      renderTeacher();
+      renderRanking();
+    }
+
+    saveData();
+    renderRanking();
+    window.addEventListener('beforeunload', function(){ saveData(); });
+  </script>
+</body>
+</html>
